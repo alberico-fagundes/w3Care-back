@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  # Nosso banco de dados principal
+  postgres:
+    image: postgres:15-alpine # Usando uma versão leve (alpine) do Postgres 15
+    container_name: w3_care_db
+    restart: always # Se o PC reiniciar, o banco liga sozinho
+    ports:
+      - "5436:5432" # Expõe a porta para nosso futuro backend (NestJS) conectar
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: secretpassword
+      POSTGRES_DB: w3_care_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Garante que os dados não sumam se o Docker desligar
+
+volumes:
+  pgdata:
